@@ -12,20 +12,32 @@ cd $SCRIPTPATH/FFmpeg
 # Apply our FFmpeg patches
 git apply ../patches/ffmpeg_dxva_hevc_rext.patch
 
+# Enable universal security mitigations
+export CFLAGS="$CFLAGS -guard:cf -guard:ehcont"
+export CXXFLAGS="$CXXFLAGS -guard:cf -guard:ehcont"
+export LDFLAGS="$LDFLAGS -guard:cf -guard:ehcont"
+
 if [ "$1" = "x64" ]; then
     # x64 uses nasm for assembly
-    TARGET_BUILD_ARGS="--arch=x86_64 --toolchain=msvc --extra-ldflags=-cetcompat"
+    TARGET_BUILD_ARGS=(--arch=x86_64 --toolchain=msvc)
+
+    # Enable x64-specific security mitigations
+    export LDFLAGS="$LDFLAGS -cetcompat"
 elif [ "$1" = "arm64" ]; then
+    TARGET_BUILD_ARGS=(--arch=arm64 --toolchain=msvc --enable-cross-compile)
+
     # ARM64 uses gas-preprocessor.pl for assembly
     mkdir /tmp/gas
     wget https://raw.githubusercontent.com/FFmpeg/gas-preprocessor/master/gas-preprocessor.pl -O /tmp/gas/gas-preprocessor.pl
-
-    TARGET_BUILD_ARGS="--arch=arm64 --toolchain=msvc --enable-cross-compile --extra-cflags=-guard:signret"
     export PATH=/tmp/gas:$PATH
+
+    # Enable ARM64-specific security mitigations
+    export CFLAGS="$CFLAGS -guard:signret"
+    export CXXFLAGS="$CXXFLAGS -guard:signret"
 fi
 
 mkdir $OUTDIR
-PKG_CONFIG_PATH="$OUTDIR/../../dav1d/install_$1/lib/pkgconfig" ./configure --prefix=$OUTDIR $TARGET_BUILD_ARGS $GENERIC_BUILD_ARGS
+PKG_CONFIG_PATH="$OUTDIR/../../dav1d/install_$1/lib/pkgconfig" ./configure --prefix=$OUTDIR "${TARGET_BUILD_ARGS[@]}" $GENERIC_BUILD_ARGS
 if [ $? -ne 0 ]; then
     cat ffbuild/config.log
     exit 1
