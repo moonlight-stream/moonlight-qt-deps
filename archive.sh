@@ -15,10 +15,12 @@ cp -R build/libplacebo/build_x64/include/* output/include
 cp -R build/SDL/install/include/* output/include
 cp -R build/sdl2-compat/install/include/* output/include
 cp -R build/SDL_ttf/install/include/* output/include
+cp -R build/libexpat/install/include/* output/include
 
 cp build/SDL/install/lib/libSDL3.dylib output/lib/libSDL3.dylib
 cp build/sdl2-compat/install/lib/libSDL2.dylib output/lib/libSDL2.dylib
 cp build/SDL_ttf/install/lib/libSDL2_ttf.dylib output/lib/libSDL2_ttf.dylib
+cp build/libexpat/install/lib/libexpat.dylib output/lib/libexpat.dylib
 
 lipo build/opus/build_*/libopus.0.dylib -create -o output/lib/libopus.0.dylib
 lipo build/discord-rpc/build_*/src/libdiscord-rpc.dylib -create -o output/lib/libdiscord-rpc.dylib

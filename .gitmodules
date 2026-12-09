@@ -38,3 +38,6 @@
 [submodule "sdl2-compat"]
 	path = sdl2-compat
 	url = https://github.com/libsdl-org/sdl2-compat.git
+[submodule "libexpat"]
+	path = libexpat
+	url = https://github.com/libexpat/libexpat.git

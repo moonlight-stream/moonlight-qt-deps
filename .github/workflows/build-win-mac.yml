@@ -103,6 +103,7 @@ jobs:
           mkdir build/FFmpeg
           mkdir build/opus
           mkdir build/discord-rpc
+          mkdir build/libexpat
 
       - name: Build Detours (Windows)
         if: runner.os == 'Windows'
@@ -263,6 +264,20 @@ jobs:
         working-directory: build/discord-rpc
         run: |
           ../../build-discord-rpc.sh arm64 arm64
+
+      - name: Build libexpat (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        working-directory: build/libexpat
+        run: |
+          ..\\..\\build-libexpat.bat ${{ matrix.cmake_build_tuple }}
+
+      - name: Build libexpat (macOS)
+        if: runner.os == 'macos'
+        shell: bash
+        working-directory: build/libexpat
+        run: |
+          ../../build-libexpat.sh
 
       - name: Archive Build Artifacts (Windows)
         if: runner.os == 'Windows'
