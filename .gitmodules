@@ -24,10 +24,10 @@
 	branch = SDL2
 [submodule "dav1d"]
 	path = dav1d
-	url = https://code.videolan.org/videolan/dav1d.git
+	url = https://github.com/videolan/dav1d.git
 [submodule "libplacebo"]
 	path = libplacebo
-	url = https://code.videolan.org/videolan/libplacebo.git
+	url = https://github.com/haasn/libplacebo.git
 [submodule "Vulkan-Headers"]
 	path = Vulkan-Headers
 	url = https://github.com/KhronosGroup/Vulkan-Headers.git
