@@ -94,6 +94,7 @@ jobs:
         shell: bash
         run: |
           mkdir build
+          mkdir build/libusb
           mkdir build/SDL
           mkdir build/sdl2-compat
           mkdir build/SDL_ttf
@@ -110,6 +111,20 @@ jobs:
         shell: cmd
         run: |
           build-detours.bat ${{ matrix.msbuild_platform }}
+
+      - name: Build libusb (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        working-directory: build/libusb
+        run: |
+          ..\\..\\build-libusb.bat ${{ matrix.cmake_build_tuple }}
+
+      - name: Build libusb (macOS)
+        if: runner.os == 'macos'
+        shell: bash
+        working-directory: build/libusb
+        run: |
+          ../../build-libusb.sh
 
       - name: Build SDL (Windows)
         if: runner.os == 'Windows'

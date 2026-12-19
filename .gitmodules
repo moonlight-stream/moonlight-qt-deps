@@ -40,3 +40,6 @@
 [submodule "libexpat"]
 	path = libexpat
 	url = https://github.com/libexpat/libexpat.git
+[submodule "libusb"]
+	path = libusb
+	url = https://github.com/libusb/libusb-cmake.git
