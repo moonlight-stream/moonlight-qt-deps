@@ -4,6 +4,11 @@ permissions:
 
 on:
   push:
+    branches:
+      - '**'
+      - '!renovate/**'
+    tags:
+      - '**'
   pull_request:
     branches:
       - main
