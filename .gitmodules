@@ -35,7 +35,7 @@
 [submodule "Vulkan-Headers"]
 	path = Vulkan-Headers
 	url = https://github.com/KhronosGroup/Vulkan-Headers.git
-	branch = vulkan-sdk-1.4.363.0
+	branch = vulkan-sdk-1.4.370.0
 [submodule "Ne10"]
 	path = Ne10
 	url = https://github.com/projectNe10/Ne10.git
