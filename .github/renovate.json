@@ -1,0 +1,144 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "git-submodules"
+  ],
+  "git-submodules": {
+    "enabled": true
+  },
+  "schedule": [
+    "before 4am"
+  ],
+  "packageRules": [
+    {
+      "description": "Only open PRs for new tag versions, never digest-only updates on the same tag",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Disable submodules that intentionally track unreleased commits or forks",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "Detours",
+        "Ne10",
+        "SDL_ttf",
+        "discord-rpc"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Track FFmpeg release tags (nX.Y / nX.Y.Z)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "FFmpeg"
+      ],
+      "versioning": "regex:^n(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
+    },
+    {
+      "description": "Track OpenSSL 3.5.x LTS release tags",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "openssl"
+      ],
+      "versioning": "regex:^openssl-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      "allowedVersions": "/^openssl-3\\.5\\./"
+    },
+    {
+      "description": "Track dav1d release tags (X.Y.Z)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "dav1d"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "Track libplacebo release tags (vX.Y.Z)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "libplacebo"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "Track opus release tags (vX.Y / vX.Y.Z)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "opus"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?$"
+    },
+    {
+      "description": "Track Vulkan SDK release tags (vulkan-sdk-X.Y.Z.W)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "Vulkan-Headers"
+      ],
+      "versioning": "regex:^vulkan-sdk-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    },
+    {
+      "description": "Track libexpat release tags (R_X_Y_Z)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "libexpat"
+      ],
+      "versioning": "regex:^R_(?<major>\\d+)_(?<minor>\\d+)_(?<patch>\\d+)$"
+    },
+    {
+      "description": "Track libusb-cmake v1.X.Y-Z release tags",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "libusb"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$",
+      "allowedVersions": "/^v1\\./"
+    },
+    {
+      "description": "Track SDL release-3.6.X tags",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "SDL"
+      ],
+      "versioning": "regex:^release-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      "allowedVersions": "/^release-3\\.6\\./"
+    },
+    {
+      "description": "Track sdl2-compat release-2.X.Y tags",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "sdl2-compat"
+      ],
+      "versioning": "regex:^release-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      "allowedVersions": "/^release-2\\./"
+    }
+  ]
+}

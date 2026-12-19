@@ -4,17 +4,19 @@
 [submodule "opus"]
 	path = opus
 	url = https://github.com/xiph/opus.git
+	branch = v1.6.1
 [submodule "FFmpeg"]
 	path = FFmpeg
 	url = https://github.com/FFmpeg/FFmpeg.git
-	branch = release/9.1
+	branch = n9.1
 [submodule "openssl"]
 	path = openssl
 	url = https://github.com/openssl/openssl.git
-	branch = openssl-3.5
+	branch = openssl-3.5.10
 [submodule "SDL"]
 	path = SDL
 	url = https://github.com/libsdl-org/SDL.git
+	branch = release-3.4.22
 [submodule "Detours"]
 	path = Detours
 	url = https://github.com/microsoft/Detours.git
@@ -25,21 +27,27 @@
 [submodule "dav1d"]
 	path = dav1d
 	url = https://github.com/videolan/dav1d.git
+	branch = 1.5.5
 [submodule "libplacebo"]
 	path = libplacebo
 	url = https://github.com/haasn/libplacebo.git
+	branch = v7.387.0
 [submodule "Vulkan-Headers"]
 	path = Vulkan-Headers
 	url = https://github.com/KhronosGroup/Vulkan-Headers.git
+	branch = vulkan-sdk-1.4.363.0
 [submodule "Ne10"]
 	path = Ne10
 	url = https://github.com/projectNe10/Ne10.git
 [submodule "sdl2-compat"]
 	path = sdl2-compat
 	url = https://github.com/libsdl-org/sdl2-compat.git
+	branch = release-2.32.76
 [submodule "libexpat"]
 	path = libexpat
 	url = https://github.com/libexpat/libexpat.git
+	branch = R_2_11_0
 [submodule "libusb"]
 	path = libusb
 	url = https://github.com/libusb/libusb-cmake.git
+	branch = v1.0.30-0
