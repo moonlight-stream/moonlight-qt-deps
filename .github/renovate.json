@@ -9,9 +9,6 @@
   "git-submodules": {
     "enabled": true
   },
-  "schedule": [
-    "before 4am"
-  ],
   "packageRules": [
     {
       "description": "Only open PRs for new tag versions, never digest-only updates on the same tag",
