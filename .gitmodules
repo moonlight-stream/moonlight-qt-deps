@@ -27,7 +27,7 @@
 [submodule "dav1d"]
 	path = dav1d
 	url = https://github.com/videolan/dav1d.git
-	branch = 1.5.5
+	branch = 1.6.0
 [submodule "libplacebo"]
 	path = libplacebo
 	url = https://github.com/haasn/libplacebo.git
