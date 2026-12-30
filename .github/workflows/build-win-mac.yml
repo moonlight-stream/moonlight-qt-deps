@@ -103,7 +103,6 @@ jobs:
           mkdir build/dav1d
           mkdir build/FFmpeg
           mkdir build/opus
-          mkdir build/discord-rpc
           mkdir build/libexpat
 
       - name: Build Detours (Windows)
@@ -258,27 +257,6 @@ jobs:
         working-directory: build/opus
         run: |
           ../../build-opus.sh arm64 arm64
-
-      - name: Build discord-rpc (Windows)
-        if: runner.os == 'Windows'
-        shell: cmd
-        working-directory: build/discord-rpc
-        run: |
-          ..\\..\\build-discord-rpc.bat ${{ matrix.cmake_build_tuple }}
-
-      - name: Build discord-rpc (macOS x86_64)
-        if: runner.os == 'macos'
-        shell: bash
-        working-directory: build/discord-rpc
-        run: |
-          ../../build-discord-rpc.sh x64 x86_64
-
-      - name: Build discord-rpc (macOS arm64)
-        if: runner.os == 'macos'
-        shell: bash
-        working-directory: build/discord-rpc
-        run: |
-          ../../build-discord-rpc.sh arm64 arm64
 
       - name: Build libexpat (Windows)
         if: runner.os == 'Windows'

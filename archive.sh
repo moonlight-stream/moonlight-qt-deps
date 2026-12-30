@@ -8,7 +8,6 @@ mkdir output/lib
 cp -R Vulkan-Headers/include/* output/include
 
 cp opus/include/*.h output/include
-cp discord-rpc/include/*.h output/include
 cp -R build/openssl/build_x64/include/* output/include
 cp -R build/FFmpeg/build_x64/include/* output/include
 cp -R build/libplacebo/build_x64/include/* output/include
@@ -25,7 +24,6 @@ cp build/libexpat/install/lib/libexpat.dylib output/lib/libexpat.dylib
 cp build/libusb/install/lib/libusb-1.0.dylib output/lib/libusb-1.0.dylib
 
 lipo build/opus/build_*/libopus.0.dylib -create -o output/lib/libopus.0.dylib
-lipo build/discord-rpc/build_*/src/libdiscord-rpc.dylib -create -o output/lib/libdiscord-rpc.dylib
 lipo build/openssl/build_*/lib/libssl.3.dylib -create -o output/lib/libssl.3.dylib
 lipo build/openssl/build_*/lib/libcrypto.3.dylib -create -o output/lib/libcrypto.3.dylib
 lipo build/libplacebo/build_*/lib/libplacebo.dylib -create -o output/lib/libplacebo.dylib

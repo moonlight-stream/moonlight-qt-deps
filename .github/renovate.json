@@ -28,8 +28,7 @@
       "matchDepNames": [
         "Detours",
         "Ne10",
-        "SDL_ttf",
-        "discord-rpc"
+        "SDL_ttf"
       ],
       "enabled": false
     },
